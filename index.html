@@ -9,22 +9,22 @@
 <p class="small">À utiliser dans le respect des envies et des limites de chacun. Les messages et favoris restent dans le stockage local de ce navigateur.</p></main>
 <script>
 const bank=[
-["Provocant","J'espère que tu sais l'effet que tu me fais… parce que je compte bien te le rappeler quand on se retrouvera. 😈"],
-["Provocant","Essaie de te concentrer sur ta journée… moi, j'avoue que mes pensées prennent souvent une autre direction quand je pense à toi."],
-["Provocant","Je te laisse deviner ce que j'ai en tête. Indice : ça commence par toi et ça finit par un sourire impossible à cacher."],
-["Sensuel","J'ai envie de te retrouver tout près de moi, de prendre mon temps et de profiter de chaque instant avec toi."],
-["Sensuel","Ce qui me manque le plus, c'est ta proximité, ton parfum et cette façon que tu as de me faire perdre le fil de mes pensées."],
-["Sensuel","J'aimerais pouvoir t'embrasser doucement maintenant, sans regarder l'heure ni penser au reste du monde."],
-["Audacieux","Quand tu rentreras, j'aimerais qu'on coupe les téléphones et qu'on se consacre entièrement à notre soirée. Si tu en as envie aussi. 🔥"],
-["Audacieux","J'ai quelques idées pour nous deux… et j'espère que tu seras d'humeur à jouer le jeu. 😉"],
-["Audacieux","Dis-moi ce qui te ferait plaisir ce soir. J'ai très envie de te surprendre, mais surtout de te faire plaisir."],
-["Retrouvailles","J'ai hâte de fermer la porte derrière toi, de te prendre dans mes bras et de retrouver notre petite bulle."],
-["Retrouvailles","Ce soir, pas de programme compliqué : toi, moi, du temps ensemble et aucune envie de se presser."],
-["Retrouvailles","Le meilleur moment de ma journée sera celui où je te retrouverai enfin."],
-["Tendre","Même à distance, tu arrives à rendre ma journée plus belle. Tu me manques, mon amour. ❤️"],
-["Tendre","Petit rappel : tu es magnifique, tu me plais énormément et j'ai beaucoup de chance de t'avoir."],
-["Tendre","J'ai envie de te faire sourire maintenant et de te le redire en personne ce soir."]
-];
+["Provocant","Putain, tu me rends dingue. J'ai envie de te retrouver, de te déshabiller du regard et de te faire oublier tout le reste. 😈"],
+["Provocant","J'arrête pas de penser à ton cul et à cette façon que tu as de me rendre complètement obsédé par toi."],
+["Provocant","Tu sais très bien que tu me chauffes quand tu m'envoies ce genre de photo. Continue et je vais passer la soirée à penser à toi."],
+["Sensuel","J'ai envie de retrouver ta peau contre la mienne, de t'embrasser partout et de prendre mon temps avec toi."],
+["Sensuel","Ce soir, j'ai envie de tes baisers, de tes caresses et de cette intimité qui n'appartient qu'à nous."],
+["Sensuel","Tu me manques jusque dans les détails les plus intimes. J'ai hâte de te retrouver et de te couvrir de baisers."],
+["Audacieux","J'ai envie de te retrouver dans notre chambre, de te faire rougir et de découvrir jusqu'où tu as envie de pousser notre jeu ce soir."],
+["Audacieux","J'ai des idées très peu sages pour nous deux. Dis-moi si tu es d'humeur à jouer, et on fera monter la température ensemble."],
+["Audacieux","J'ai envie de ton corps, de ton cul et de toute cette intimité qu'on garde rien que pour nous. Tu me dis ce qui te ferait plaisir ?"],
+["Retrouvailles","Quand tu rentres, je veux qu'on ferme la porte, qu'on coupe les téléphones et qu'on prenne enfin du temps pour nous."],
+["Retrouvailles","Prépare-toi à recevoir beaucoup de baisers et toute l'attention que je t'ai réservée. Si tu en as envie, évidemment. 🔥"],
+["Retrouvailles","J'ai accumulé beaucoup trop de manque aujourd'hui. Ce soir, j'ai envie qu'on se retrouve sans se presser."],
+["Tendre","Même quand je fais le dur, tu me manques. J'ai envie de toi et de notre complicité, tout simplement."],
+["Tendre","Tu es ma tentation préférée. J'ai hâte de te retrouver, de te serrer contre moi et de te faire sourire."],
+["Tendre","Dis-moi ce qui te ferait envie ce soir. J'ai surtout envie que notre moment soit bon pour nous deux."]
+]
 let category="Tous", current=bank[0], favorites=JSON.parse(localStorage.getItem("ad-favs")||"[]");
 const msg=document.getElementById("message"), label=document.getElementById("catLabel");
 function choose(){let pool=category==="Tous"?bank:bank.filter(x=>x[0]===category);let choices=pool.filter(x=>x!==current);current=(choices.length?choices:pool)[Math.floor(Math.random()*(choices.length?choices:pool).length)];show()}
