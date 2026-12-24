@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#160b12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="After Dark"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><title>AFTER DARK</title>
+<style>
+:root{color-scheme:dark;--bg:#10090e;--panel:#21121b;--panel2:#301724;--pink:#ff668d;--text:#fff4f7;--muted:#c5aab5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#351525 0,#10090e 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}.app{max-width:620px;margin:auto}.brand{text-align:center;padding:35px 0 20px;letter-spacing:4px;color:var(--pink);font-weight:900;font-size:13px}.hero{text-align:center}.hero h1{font-size:38px;letter-spacing:2px;margin:6px 0}.hero p{color:var(--muted);font-size:13px}.pill{display:inline-block;border:1px solid #6b3048;border-radius:30px;padding:7px 12px;color:#ffc1d1;font-size:10px;letter-spacing:1.5px;margin:12px}.card{background:linear-gradient(145deg,#2c1722,#1a1017);border:1px solid #633047;border-radius:22px;padding:20px;margin-top:22px;box-shadow:0 18px 50px #0005}.label{font-size:10px;letter-spacing:1.8px;color:var(--pink);font-weight:800}.message{font-size:21px;line-height:1.5;min-height:150px;display:flex;align-items:center;margin:15px 0}.row{display:flex;gap:9px;flex-wrap:wrap}button,select{font:inherit;border-radius:12px;padding:13px;border:1px solid #633047;background:#321a27;color:white}button{cursor:pointer;flex:1;font-weight:700}.primary{background:var(--pink);color:#210d16;border:0}.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}.categories button{background:#21121b;text-align:left}.categories button.active{border-color:var(--pink);background:#3a1c2a;color:#ffb6ca}.small{font-size:11px;color:var(--muted);text-align:center;line-height:1.5;margin:22px 4px}.fav{margin-top:20px}.favitem{padding:12px 0;border-bottom:1px solid #492536;color:#f8dce5;font-size:13px;line-height:1.5}.favitem button{flex:none;padding:6px 10px;margin-top:6px;font-size:11px}
+</style></head><body><main class="app"><div class="brand">PRIVATE COUPLE EXPERIENCE · 18+</div><header class="hero"><h1>AFTER DARK</h1><p>Un peu de mystère. Beaucoup de complicité.</p><span class="pill">VOTRE ESPACE PRIVÉ</span></header>
+<section class="card"><div class="label" id="catLabel">MESSAGE DU MOMENT</div><div class="message" id="message">J'ai hâte de te retrouver. Tu occupes beaucoup trop mes pensées aujourd'hui… ❤️‍🔥</div><div class="row"><button class="primary" id="next">Nouveau message ↗</button><button id="copy">Copier</button></div><div class="row" style="margin-top:9px"><button id="fav">♡ Ajouter aux favoris</button><button id="share">Partager</button></div></section>
+<div class="label" style="margin:25px 2px 0">CHOISIS TON AMBIANCE</div><div class="categories" id="cats"><button class="active" data-cat="Tous">🔥 Surprise</button><button data-cat="Provocant">😈 Provocant</button><button data-cat="Sensuel">❤️ Sensuel</button><button data-cat="Audacieux">🌶️ Audacieux</button><button data-cat="Retrouvailles">🌙 Retrouvailles</button><button data-cat="Tendre">💌 Tendre</button></div>
+<section class="card fav"><div class="label">TES MESSAGES FAVORIS</div><div id="favorites"><p class="small">Tes favoris apparaîtront ici.</p></div></section>
+<p class="small">À utiliser dans le respect des envies et des limites de chacun. Les messages et favoris restent dans le stockage local de ce navigateur.</p></main>
+<script>
+const bank=[
+["Provocant","J'espère que tu sais l'effet que tu me fais… parce que je compte bien te le rappeler quand on se retrouvera. 😈"],
+["Provocant","Essaie de te concentrer sur ta journée… moi, j'avoue que mes pensées prennent souvent une autre direction quand je pense à toi."],
+["Provocant","Je te laisse deviner ce que j'ai en tête. Indice : ça commence par toi et ça finit par un sourire impossible à cacher."],
+["Sensuel","J'ai envie de te retrouver tout près de moi, de prendre mon temps et de profiter de chaque instant avec toi."],
+["Sensuel","Ce qui me manque le plus, c'est ta proximité, ton parfum et cette façon que tu as de me faire perdre le fil de mes pensées."],
+["Sensuel","J'aimerais pouvoir t'embrasser doucement maintenant, sans regarder l'heure ni penser au reste du monde."],
+["Audacieux","Quand tu rentreras, j'aimerais qu'on coupe les téléphones et qu'on se consacre entièrement à notre soirée. Si tu en as envie aussi. 🔥"],
+["Audacieux","J'ai quelques idées pour nous deux… et j'espère que tu seras d'humeur à jouer le jeu. 😉"],
+["Audacieux","Dis-moi ce qui te ferait plaisir ce soir. J'ai très envie de te surprendre, mais surtout de te faire plaisir."],
+["Retrouvailles","J'ai hâte de fermer la porte derrière toi, de te prendre dans mes bras et de retrouver notre petite bulle."],
+["Retrouvailles","Ce soir, pas de programme compliqué : toi, moi, du temps ensemble et aucune envie de se presser."],
+["Retrouvailles","Le meilleur moment de ma journée sera celui où je te retrouverai enfin."],
+["Tendre","Même à distance, tu arrives à rendre ma journée plus belle. Tu me manques, mon amour. ❤️"],
+["Tendre","Petit rappel : tu es magnifique, tu me plais énormément et j'ai beaucoup de chance de t'avoir."],
+["Tendre","J'ai envie de te faire sourire maintenant et de te le redire en personne ce soir."]
+];
+let category="Tous", current=bank[0], favorites=JSON.parse(localStorage.getItem("ad-favs")||"[]");
+const msg=document.getElementById("message"), label=document.getElementById("catLabel");
+function choose(){let pool=category==="Tous"?bank:bank.filter(x=>x[0]===category);let choices=pool.filter(x=>x!==current);current=(choices.length?choices:pool)[Math.floor(Math.random()*(choices.length?choices:pool).length)];show()}
+function show(){msg.textContent=current[1];label.textContent=category==="Tous"?"MESSAGE DU MOMENT":category.toUpperCase()}
+function renderFav(){let el=document.getElementById("favorites");el.innerHTML=favorites.length?favorites.map((m,i)=>`<div class="favitem">${m}<br><button onclick="removeFav(${i})">Retirer</button></div>`).join(""):'<p class="small">Tes favoris apparaîtront ici.</p>'}
+function removeFav(i){favorites.splice(i,1);localStorage.setItem("ad-favs",JSON.stringify(favorites));renderFav()}
+document.getElementById("next").onclick=choose;
+document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(current[1]);document.getElementById("copy").textContent="Copié ✓";setTimeout(()=>document.getElementById("copy").textContent="Copier",1300)}catch(e){alert(current[1])}};
+document.getElementById("fav").onclick=()=>{if(!favorites.includes(current[1]))favorites.unshift(current[1]);localStorage.setItem("ad-favs",JSON.stringify(favorites));renderFav()};
+document.getElementById("share").onclick=()=>{if(navigator.share)navigator.share({text:current[1]}).catch(()=>{});else document.getElementById("copy").click()};
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));choose()});
+renderFav();show();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>

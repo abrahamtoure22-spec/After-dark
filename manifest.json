@@ -1,0 +1,16 @@
+{
+  "name": "After Dark",
+  "short_name": "After Dark",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10090e",
+  "theme_color": "#160b12",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
